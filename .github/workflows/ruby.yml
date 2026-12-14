@@ -10,8 +10,6 @@ jobs:
     strategy:
       matrix:
         ruby: ['3.4']
-    env:
-      CC_TEST_REPORTER_ID: ${{ secrets.CC_TEST_REPORTER_ID }}
     services:
       postgres:
         image: postgres:17.11
@@ -35,6 +33,3 @@ jobs:
         bundler-cache: true
     - name: Run tests
       run: bundle exec rake
-    - name: Publish code coverage
-      if: ${{ github.actor != 'dependabot[bot]' }}
-      uses: paambaati/codeclimate-action@v3.0.0
