@@ -19,6 +19,14 @@ class Superstore::Types::StringTypeTest < Superstore::Types::TestCase
     )
   end
 
+  test 'serialize does not mutate its input' do
+    value = '123'.force_encoding('ASCII-8BIT')
+
+    type.serialize(value)
+
+    assert_equal Encoding::ASCII_8BIT, value.encoding
+  end
+
   test 'cast_value' do
     assert_equal '123', type.cast_value(123)
     assert_equal '123', type.cast_value('123')
