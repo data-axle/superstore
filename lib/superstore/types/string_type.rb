@@ -5,7 +5,7 @@ module Superstore
         return if str.nil?
 
         unless str.encoding == Encoding::UTF_8
-          (str.frozen? ? str.dup : str).force_encoding('UTF-8')
+          str.dup.force_encoding('UTF-8')
         else
           str
         end

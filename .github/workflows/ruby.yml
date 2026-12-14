@@ -6,15 +6,13 @@ on:
     branches: [ master ]
 jobs:
   test:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
     strategy:
       matrix:
-        ruby: ['3.1']
-    env:
-      CC_TEST_REPORTER_ID: ${{ secrets.CC_TEST_REPORTER_ID }}
+        ruby: ['3.4']
     services:
       postgres:
-        image: postgres:12.8
+        image: postgres:17.11
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
@@ -35,6 +33,3 @@ jobs:
         bundler-cache: true
     - name: Run tests
       run: bundle exec rake
-    - name: Publish code coverage
-      if: ${{ github.actor != 'dependabot[bot]' }}
-      uses: paambaati/codeclimate-action@v3.0.0
