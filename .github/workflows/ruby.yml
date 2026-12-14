@@ -6,15 +6,15 @@ on:
     branches: [ master ]
 jobs:
   test:
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-22.04
     strategy:
       matrix:
-        ruby: ['3.1']
+        ruby: ['3.4']
     env:
       CC_TEST_REPORTER_ID: ${{ secrets.CC_TEST_REPORTER_ID }}
     services:
       postgres:
-        image: postgres:12.8
+        image: postgres:17.11
         options: >-
           --health-cmd pg_isready
           --health-interval 10s
